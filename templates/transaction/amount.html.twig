@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="container py-4" style="max-width: 600px;">
+    <a href="{{ path('app_account_show', {id: account.id}) }}">← Retour au compte</a>
+    <h1 class="my-4">{{ title }}</h1>
+
+    {% for type, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ type }}">{{ message }}</div>
+        {% endfor %}
+    {% endfor %}
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <p class="text-muted mb-1">{{ account.accountNumber }}</p>
+            <h4 class="mb-3">
+                Solde : {{ account.balance|number_format(2, ',', ' ') }} {{ account.currency }}
+            </h4>
+
+            {{ form_start(form) }}
+                {{ form_widget(form) }}
+                <button class="btn btn-primary mt-3">Valider</button>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="container py-4" style="max-width: 700px;">
+    <h1 class="mb-4">Mon profil</h1>
+
+    {% for type, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ type }}">{{ message }}</div>
+        {% endfor %}
+    {% endfor %}
+
+    {# ===== Informations personnelles ===== #}
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">Informations personnelles</h5>
+                <button class="btn btn-outline-primary btn-sm" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#editProfile"
+                        aria-expanded="{{ profileForm.vars.submitted ? 'true' : 'false' }}"
+                        aria-controls="editProfile">
+                    Modifier
+                </button>
+            </div>
+
+            {# Affichage en lecture seule #}
+            <dl class="row mb-0">
+                <dt class="col-sm-4 text-muted fw-normal">Prénom</dt>
+                <dd class="col-sm-8">{{ app.user.firstName }}</dd>
+
+                <dt class="col-sm-4 text-muted fw-normal">Nom</dt>
+                <dd class="col-sm-8">{{ app.user.lastName }}</dd>
+
+                <dt class="col-sm-4 text-muted fw-normal">Email</dt>
+                <dd class="col-sm-8">
+                    {{ app.user.email }}
+                    <div class="form-text">Identifiant de connexion, non modifiable.</div>
+                </dd>
+
+                <dt class="col-sm-4 text-muted fw-normal">Téléphone</dt>
+                <dd class="col-sm-8">{{ app.user.phone ?: 'Non renseigné' }}</dd>
+
+                <dt class="col-sm-4 text-muted fw-normal">Membre depuis</dt>
+                <dd class="col-sm-8 mb-0">{{ app.user.createdAt|date('d/m/Y') }}</dd>
+            </dl>
+
+            {# Formulaire masqué, ouvert au clic (ou si erreur de validation) #}
+            <div class="collapse {{ profileForm.vars.submitted ? 'show' : '' }}" id="editProfile">
+                <hr>
+                {{ form_start(profileForm) }}
+                    {{ form_widget(profileForm) }}
+                    <button class="btn btn-primary mt-3">Enregistrer</button>
+                    <button class="btn btn-light mt-3" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#editProfile">
+                        Annuler
+                    </button>
+                {{ form_end(profileForm) }}
+            </div>
+        </div>
+    </div>
+
+    {# ===== Mot de passe ===== #}
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="mb-1">Mot de passe</h5>
+                    <span class="text-muted">••••••••••</span>
+                </div>
+                <button class="btn btn-outline-warning btn-sm" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#editPassword"
+                        aria-expanded="{{ passwordForm.vars.submitted ? 'true' : 'false' }}"
+                        aria-controls="editPassword">
+                    Changer
+                </button>
+            </div>
+
+            <div class="collapse {{ passwordForm.vars.submitted ? 'show' : '' }}" id="editPassword">
+                <hr>
+                {{ form_start(passwordForm) }}
+                    {{ form_widget(passwordForm) }}
+                    <button class="btn btn-warning mt-3">Modifier le mot de passe</button>
+                    <button class="btn btn-light mt-3" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#editPassword">
+                        Annuler
+                    </button>
+                {{ form_end(passwordForm) }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Mes bénéficiaires</h1>
+        <a href="{{ path('app_beneficiary_new') }}" class="btn btn-primary">+ Ajouter</a>
+    </div>
+
+    {% for type, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ type }}">{{ message }}</div>
+        {% endfor %}
+    {% endfor %}
+
+    <table class="table align-middle">
+        <thead>
+            <tr><th>Nom</th><th>Numéro de compte</th><th>Banque</th><th></th></tr>
+        </thead>
+        <tbody>
+        {% for b in beneficiaries %}
+            <tr>
+                <td>{{ b.name }}</td>
+                <td>{{ b.accountNumber }}</td>
+                <td>{{ b.bankName }}</td>
+                <td class="text-end">
+                    <form method="post" action="{{ path('app_beneficiary_delete', {id: b.id}) }}"
+                          onsubmit="return confirm('Supprimer ce bénéficiaire ?');">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ b.id) }}">
+                        <button class="btn btn-sm btn-outline-danger">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="4" class="text-muted">Aucun bénéficiaire enregistré.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

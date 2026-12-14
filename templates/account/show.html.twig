@@ -1,0 +1,90 @@
+
+{% extends 'base.html.twig' %}
+{% for type, messages in app.flashes %}
+    {% for message in messages %}
+        <div class="alert alert-{{ type }}">{{ message }}</div>
+    {% endfor %}
+{% endfor %}
+
+{% block body %}
+<div class="container py-4">
+
+    <a href="{{ path('app_account') }}" class="btn btn-outline-secondary mb-3">
+        ← Mes comptes
+    </a>
+
+    <div class="card shadow-sm my-4">
+        <div class="card-body">
+            <h6 class="text-muted">
+                {{ account.accountType }} · {{ account.status }}
+            </h6>
+
+            <h2>
+                {{ account.balance|number_format(2, ',', ' ') }}
+                {{ account.currency }}
+            </h2>
+
+            <small class="text-muted">
+                {{ account.accountNumber }}
+            </small>
+
+            {% if account.status == 'ACTIVE' %}
+    <div class="mt-3 d-flex gap-2">
+        <a href="{{ path('app_transaction_deposit', {id: account.id}) }}" class="btn btn-success btn-sm">Dépôt</a>
+        <a href="{{ path('app_transaction_withdraw', {id: account.id}) }}" class="btn btn-warning btn-sm">Retrait</a>
+        <a href="{{ path('app_transaction_transfer') }}" class="btn btn-primary btn-sm">Virement</a>
+    </div>
+{% endif %}
+        </div>
+    </div>
+
+    <h4 class="mb-3">Historique des opérations</h4>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Référence</th>
+                    <th>Type</th>
+                    <th>Montant</th>
+                    <th>Statut</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for t in transactions %}
+
+                    {% set isDebit = t.sourceAccount is not null
+                        and t.sourceAccount.id == account.id %}
+
+                    <tr>
+                        <td>
+                            {{ t.createdAt|date('d/m/Y H:i') }}
+                        </td>
+
+                        <td>{{ t.reference }}</td>
+
+                        <td>{{ t.type }}</td>
+
+                        <td class="{{ isDebit ? 'text-danger' : 'text-success' }}">
+                            {{ isDebit ? '-' : '+' }}{{ t.amount|number_format(2, ',', ' ') }}
+                            {{ account.currency }}
+                        </td>
+
+                        <td>{{ t.status }}</td>
+                    </tr>
+
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">
+                            Aucune opération pour ce compte.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

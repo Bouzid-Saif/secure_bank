@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="container py-4" style="max-width: 600px;">
+    <a href="{{ path('app_beneficiary_index') }}">← Mes bénéficiaires</a>
+    <h1 class="my-4">Ajouter un bénéficiaire</h1>
+
+    {% for message in app.flashes('danger') %}
+        <div class="alert alert-danger">{{ message }}</div>
+    {% endfor %}
+
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button class="btn btn-primary mt-3">Enregistrer</button>
+    {{ form_end(form) }}
+</div>
+{% endblock %}
